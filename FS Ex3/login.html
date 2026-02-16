@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Quiz App</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrapper">
+  <div class="login-container">
+    <h2>🧠 Quiz Login</h2>
+
+    <div class="input-group">
+      <input type="text" id="username" required>
+      <label>Name</label>
+    </div>
+
+    <div class="input-group">
+      <input type="email" id="email" required>
+      <label>Email</label>
+    </div>
+
+    <button id="loginBtn">Login</button>
+  </div>
+</div>
+
+<script>
+loginBtn.onclick = () => {
+  const name = username.value.trim();
+  const mail = email.value.trim();
+  if (!name || !mail) return alert("Fill all fields");
+
+  localStorage.setItem("quizUser", JSON.stringify({ name, mail }));
+  loginBtn.classList.add("blast");
+  setTimeout(() => location.href = "quiz.html", 600);
+};
+</script>
+
+</body>
+</html>
